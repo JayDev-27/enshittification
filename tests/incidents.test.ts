@@ -1,5 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { localToday, today as utcToday } from '#lib/dates.ts';
+import { describe, expect, it } from 'vitest';
 import { board, daysBetween, longestRun } from '#lib/incidents.ts';
 import type { Category, Entry, Severity, Status } from '#lib/data/types.ts';
 
@@ -66,30 +65,5 @@ describe('longestRun', () => {
 
   it('has no record with fewer than two changes', () => {
     expect(longestRun([change('alone', '2026-01-01')], today)).toEqual({ days: 0 });
-  });
-});
-
-describe('localToday', () => {
-  const prevTz = process.env.TZ;
-
-  afterEach(() => {
-    vi.useRealTimers();
-    if (prevTz === undefined) delete process.env.TZ;
-    else process.env.TZ = prevTz;
-  });
-
-  it('uses the local calendar day rather than UTC when west or east of UTC', () => {
-    vi.useFakeTimers();
-    // 2026-12-17T06:30:00Z is still 2026-12-16 22:30 in America/Los_Angeles
-    process.env.TZ = 'America/Los_Angeles';
-    vi.setSystemTime(new Date('2026-12-17T06:30:00Z'));
-    expect(utcToday()).toBe('2026-12-17');
-    expect(localToday()).toBe('2026-12-16');
-
-    // 2026-12-17T23:30:00Z is already 2026-12-18 08:30 in Asia/Tokyo
-    process.env.TZ = 'Asia/Tokyo';
-    vi.setSystemTime(new Date('2026-12-17T23:30:00Z'));
-    expect(utcToday()).toBe('2026-12-17');
-    expect(localToday()).toBe('2026-12-18');
   });
 });

@@ -68,9 +68,10 @@ export const yearsBefore = (date: string, years: number) =>
 /** "Mar" for any date in March */
 export const shortMonth = (date: string) => months[(parts(date)[1] ?? 1) - 1].slice(0, 3);
 
-export const today = (now = new Date()) => now.toISOString().slice(0, 10);
+export const today = () => new Date().toISOString().slice(0, 10);
 
-export const localToday = (now = new Date()) => {
+export const localToday = () => {
+  const now = new Date();
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
