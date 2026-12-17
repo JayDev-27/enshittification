@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { shortDate, today } from '#lib/dates.ts';
+  import { localToday, shortDate } from '#lib/dates.ts';
   import { daysBetween, type Board, type Reset } from '#lib/incidents.ts';
 
   let {
@@ -19,7 +19,7 @@
 
   // the page is built ahead of time, so the counts catch up once it's open
   let opened = $state<string>();
-  onMount(() => (opened = today()));
+  onMount(() => (opened = localToday()));
 
   const since = (date: string) => daysBetween(date, opened ?? built);
   const days = (count: number) => (count === 1 ? 'day' : 'days');
