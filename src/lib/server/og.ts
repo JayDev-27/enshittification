@@ -308,6 +308,7 @@ const pages: Record<string, [string, string]> = {
   data: ['The data', 'Every change as JSON and CSV, under CC BY 4.0.'],
   about: ['About the index', 'How every entry is sourced, archived and checked.'],
   corrections: ['Corrections', 'Every fix, and how to report one.'],
+  random: ['A random change', 'One of the changes in the index, picked at random.'],
   '404': ['Nothing here', 'This page has been removed to improve your experience.']
 };
 
