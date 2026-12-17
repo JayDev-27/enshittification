@@ -13,6 +13,24 @@ export interface Index {
   }[];
 }
 
+/** Loads the search index once, and tries again on the next call if that fails */
+export function createSearchIndexLoader(
+  onIndex: (index: Index) => void,
+  request = () => fetch('/search.json')
+) {
+  let loading: Promise<void> | undefined;
+  return () =>
+    (loading ??= request()
+      .then((response) => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      })
+      .then(onIndex)
+      .catch(() => {
+        loading = undefined;
+      }));
+}
+
 export interface Hit {
   id: string;
   href: string;

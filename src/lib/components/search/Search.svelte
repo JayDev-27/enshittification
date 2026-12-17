@@ -2,17 +2,13 @@
   import { goto } from '$app/navigation';
   import Pictogram from '#lib/components/Pictogram.svelte';
   import Combobox from './Combobox.svelte';
-  import { find, wallSearch, type Index } from '#lib/search.ts';
+  import { createSearchIndexLoader, find, wallSearch, type Index } from '#lib/search.ts';
 
   let query = $state('');
   let index = $state.raw<Index>();
   const groups = $derived(index ? find(index, query) : []);
 
-  let loading: Promise<void> | undefined;
-  const load = () =>
-    (loading ??= fetch('/search.json')
-      .then((response) => response.json())
-      .then((found: Index) => void (index = found)));
+  const load = createSearchIndexLoader((found) => void (index = found));
 
   function go(href: string) {
     query = '';
