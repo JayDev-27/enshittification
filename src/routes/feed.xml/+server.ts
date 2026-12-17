@@ -15,9 +15,8 @@ export const GET = () => {
     .toSorted((a, b) => b.added.localeCompare(a.added) || b.date.localeCompare(a.date))
     .slice(0, limit);
   const items = entries.map((entry) => {
-    const seen = new Set<string>();
     const sources = entry.sources
-      .filter(({ url }) => (seen.has(url) ? false : (seen.add(url), true)))
+      .filter(({ url }, index, all) => all.findIndex((other) => other.url === url) === index)
       .map(({ url, publisher }) => `<li><a href="${escape(url)}">${escape(publisher)}</a></li>`)
       .join('');
     const content = `<p>${escape(entry.what_changed)}</p><p>${escape(entry.user_impact)}</p><ul>${sources}</ul>`;
