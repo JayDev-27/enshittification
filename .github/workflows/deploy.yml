@@ -63,7 +63,7 @@ jobs:
 
       - name: Check the site picked it up
         run: |
-          site=$(node -p "require('./package.json').homepage")
+          site="https://$(node -p "require(process.env.RUNNER_TEMP + '/wrangler.json').routes[0].pattern")"
           want=$(cat build/_app/version.json)
           for i in $(seq 1 10); do
             if [ "$(curl -fsS "$site/_app/version.json?$i")" = "$want" ]; then

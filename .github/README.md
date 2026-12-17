@@ -59,7 +59,7 @@ It's a static site, so it runs anywhere that serves files.
 
 ### Option 1: Cloudflare
 
-The live site is a Cloudflare Worker serving the built files, deployed by [`deploy.yml`](./workflows/deploy.yml) on every push to `main`. In a fork, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets, then change the owner check and the domain in that file.
+The live site is a Cloudflare Worker serving the built files, deployed by [`deploy.yml`](./workflows/deploy.yml) on every push to `main`. In a fork, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets, change the owner check and domain in that file, and update your own URL in [`package.json`](../package.json) (`homepage`), [`src/lib/site.ts`](../src/lib/site.ts) (`site.url`), and [`static/robots.txt`](../static/robots.txt) (`Sitemap`).
 
 ### Option 2: Docker
 

@@ -33,10 +33,10 @@ body:
     id: version
     attributes:
       label: Version
-      description: Which version are you on? (release tag, commit SHA, or Docker tag)
+      description: Release tag, commit SHA, or Docker tag. Leave blank if it's the live site.
       placeholder: 1.2.3
     validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: install-method
@@ -75,8 +75,6 @@ body:
       label: Before submitting
       options:
         - label: I have searched existing issues for duplicates
-          required: true
-        - label: I am running the latest version
           required: true
         - label: I agree to follow this project's [Code of Conduct](https://github.com/NotAFlightRisk/enshittification/blob/main/.github/CODE_OF_CONDUCT.md)
           required: true
