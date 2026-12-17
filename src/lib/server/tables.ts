@@ -22,7 +22,7 @@ export const changesCsv = () =>
       ...change,
       regions: change.regions?.join(' '),
       url: absolute(change.path),
-      sources: change.sources.map(({ url }) => url).join(' ')
+      sources: [...new Set(change.sources.map(({ url }) => url))].join(' ')
     }))
   );
 
